@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>夜市頭家</title>
+<meta name="claude:search" content="台灣夜市主題的放置經營遊戲。點攤位招呼客人賺錢，升級八種小吃攤、請員工自動營業，再搬到更大的夜市。畫面是紅黃招牌與燈籠夜景，類型接近 idle clicker、大亨、點擊遊戲。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b3131f">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="stage" aria-label="夜市">
+    <header>
+      <div><h1>夜市頭家</h1><p id="market"></p></div>
+      <button id="sound" class="round" type="button"></button>
+    </header>
+    <div id="money"><strong id="cash">$0</strong><span id="rate"></span></div>
+    <div id="scene">
+      <button id="serve" type="button" aria-label="招呼客人賺錢">
+        <span id="queue"></span><span id="cart"></span><span id="dish"></span>
+      </button>
+      <button id="rush" type="button" hidden>人潮來了！<b>收入 5 倍</b></button>
+      <div id="combo" hidden></div>
+      <div id="floats" aria-hidden="true"></div>
+    </div>
+    <div id="ads">
+      <button id="ad-boost" type="button"><b>收入 2 倍</b><small></small></button>
+      <button id="ad-cash" type="button"><b></b><small></small></button>
+    </div>
+  </section>
+  <section id="panel">
+    <nav>
+      <button type="button" id="t-stalls" data-tab="stalls" aria-pressed="true">攤位</button>
+      <button type="button" id="t-staff" data-tab="staff" aria-pressed="false">員工</button>
+      <button type="button" id="t-daily" data-tab="daily" aria-pressed="false">任務</button>
+      <button type="button" id="t-move" data-tab="move" aria-pressed="false">換夜市</button>
+    </nav>
+    <div id="stalls" class="tab">
+      <div id="amount" role="group" aria-label="一次升幾級">
+        <button type="button" data-n="1" aria-pressed="true">升 1 級</button><button type="button" data-n="10" aria-pressed="false">升 10 級</button><button type="button" data-n="max" aria-pressed="false">升到底</button>
+      </div>
+      <ul id="stall-list"></ul>
+    </div>
+    <div id="staff" class="tab" hidden><p>請了員工，攤位會自動每秒賣出一份，關掉網頁也會繼續賺，最多 8 小時。</p><ul id="staff-list"></ul></div>
+    <div id="daily" class="tab" hidden><p>每天換一批，完成可領 5 分鐘的收入。</p><ul id="daily-list"></ul></div>
+    <div id="move" class="tab" hidden>
+      <h2 id="move-title"></h2><p id="move-text"></p>
+      <div class="bar"><i id="move-bar"></i></div><p id="move-num"></p>
+      <button id="move-go" class="buy" type="button">搬過去</button>
+      <ol id="route"></ol>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="box"><h2 id="box-title"></h2><p id="box-text"></p><div id="box-btns"></div></dialog>
+<dialog id="ad"><p>測試廣告</p><h2>這裡以後會播放真正的廣告</h2><div class="bar"><i id="ad-bar"></i></div><p id="ad-left"></p><button id="ad-skip" type="button">關閉，不領獎勵</button></dialog>
+<script src="js/core.js"></script><script src="js/art.js"></script><script src="js/ads.js"></script><script src="js/main.js"></script>
+</body>
+</html>
